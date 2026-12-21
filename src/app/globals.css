@@ -1,0 +1,310 @@
+@import "tailwindcss";
+
+/* ---------- توکن‌های طراحی دریاسَر ---------- */
+@theme {
+  --color-sea-950: #0b2634;
+  --color-sea-900: #123b50;
+  --color-sea-800: #17495f;
+  --color-sea-700: #1d6075;
+  --color-sea-500: #2e7f96;
+  --color-sand-50: #f7f2e8;
+  --color-sand-100: #f3ecdf;
+  --color-sand-200: #e9ddc8;
+  --color-sand-300: #dccbaa;
+  --color-shell: #faf9f6;
+  --color-brass-700: #8a6b3a;
+  --color-brass-500: #b99a67;
+  --color-brass-400: #cbb083;
+  --color-ink: #24343b;
+  --color-mist: #64767d;
+
+  --font-sans: var(--font-vazir), Tahoma, Arial, sans-serif;
+}
+
+/* ---------- پایه ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-shell);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.8;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-sea-900);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-brass-500);
+    color: var(--color-sea-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass-500);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+
+  /* احترام به کاهش انیمیشن */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ---------- کلاس‌های مشترک ---------- */
+@layer components {
+  .container-page {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 78rem;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: 3rem;
+    }
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-brass-700);
+  }
+
+  .eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 1.75rem;
+    height: 1px;
+    background-color: currentColor;
+    opacity: 0.8;
+  }
+
+  .eyebrow-light {
+    color: var(--color-brass-400);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding: 0.9rem 1.65rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .btn-primary {
+    background-color: var(--color-sea-900);
+    color: var(--color-shell);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-sea-700);
+  }
+
+  .btn-light {
+    background-color: var(--color-shell);
+    color: var(--color-sea-900);
+  }
+
+  .btn-light:hover {
+    background-color: var(--color-sand-200);
+  }
+
+  .btn-outline {
+    border: 1px solid color-mix(in srgb, var(--color-sea-900) 24%, transparent);
+    color: var(--color-sea-900);
+    background-color: transparent;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--color-sea-900);
+    background-color: color-mix(in srgb, var(--color-sea-900) 5%, transparent);
+  }
+
+  .btn-outline-light {
+    border: 1px solid color-mix(in srgb, var(--color-sand-200) 45%, transparent);
+    color: var(--color-sand-100);
+    background-color: transparent;
+  }
+
+  .btn-outline-light:hover {
+    background-color: color-mix(in srgb, var(--color-sand-200) 12%, transparent);
+    border-color: var(--color-sand-200);
+  }
+
+  .btn-sm {
+    padding: 0.6rem 1.15rem;
+    font-size: 0.875rem;
+  }
+
+  .field-label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-sea-900);
+  }
+
+  .field-input {
+    width: 100%;
+    border-radius: 0.85rem;
+    border: 1px solid color-mix(in srgb, var(--color-sea-900) 16%, transparent);
+    background-color: #fff;
+    padding: 0.78rem 1rem;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--color-ink);
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .field-input::placeholder {
+    color: color-mix(in srgb, var(--color-mist) 75%, transparent);
+  }
+
+  .field-input:focus {
+    outline: none;
+    border-color: var(--color-sea-700);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-sea-700) 12%, transparent);
+  }
+
+  .field-input[aria-invalid="true"] {
+    border-color: #b0443a;
+    background-color: #fffafa;
+  }
+
+  .field-input[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 4px rgba(176, 68, 58, 0.12);
+  }
+
+  .field-error {
+    margin-top: 0.35rem;
+    font-size: 0.8rem;
+    line-height: 1.7;
+    color: #9c342c;
+  }
+
+  /* لینک متنی با زیرخط ظریف */
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+    color: var(--color-sea-700);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--color-brass-500) 70%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+    transition:
+      color 0.2s ease,
+      text-decoration-color 0.2s ease;
+  }
+
+  .text-link:hover {
+    color: var(--color-sea-900);
+    text-decoration-color: var(--color-sea-900);
+  }
+
+  /* ورود ملایم عناصر هیرو */
+  .rise {
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .rise-1 {
+    animation-delay: 0.08s;
+  }
+
+  .rise-2 {
+    animation-delay: 0.18s;
+  }
+
+  .rise-3 {
+    animation-delay: 0.3s;
+  }
+
+  .rise-4 {
+    animation-delay: 0.42s;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

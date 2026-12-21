@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# وب‌سایت هتل دریاسَر — فرانت‌اند
 
-## Getting Started
+وب‌سایت معرفی و رزرو هتل نمایشی «هتل دریاسَر» در چابهار؛ ساخته‌شده با Next.js 16 (App Router)، React 19، TypeScript و Tailwind CSS 4. کاملاً راست‌به‌چپ و فارسی، با پنل مدیریت لاراول در پروژهٔ مجاور `../hotel-demo`.
 
-First, run the development server:
+> این سایت یک **نمونهٔ نمایشی** است. نام هتل، نشانی، شماره‌ها، نرخ‌ها، امکانات و نظرهای مهمانان نمایشی‌اند و تصاویر از ویکی‌مدیا کامنز با مجوز آزاد آمده‌اند (فهرست در `/credits`).
+
+- **فونت:** وزیر / Vazir (نسخهٔ متغیر، وزن ۱۰۰ تا ۹۰۰، میزبانی محلی؛ مجوز OFL در `public/fonts/OFL.txt`).
+- **ورود به پنل مدیریت:** پنج کلیک پیاپی (با فاصلهٔ حداکثر ۳ ثانیه) روی لوگوی «هتل دریاسَر» در هدر سایت، به نشانی `NEXT_PUBLIC_ADMIN_LOGIN_URL` می‌رود. حساب مدیر پیش‌فرض: ایمیل `ilia.dr1384@gmail.com` و رمز `123456` (در `.env` بک‌اند قابل تغییر است).
+
+## راه‌اندازی سریع
+
+پیش‌نیاز: Node.js 20.9 یا بالاتر (پروژه با Node 24 ساخته و تست شده) و اجرای بک‌اند لاراول روی پورت ۸۰۰۰.
 
 ```bash
+npm install
+copy .env.example .env.local   # در لینوکس/مک: cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+سپس <http://localhost:3000> را باز کنید. اگر بک‌اند خاموش باشد، سایت با دادهٔ جایگزین محلی (`src/data/content.json`) بالا می‌آید و چیزی خراب نمی‌شود.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### متغیرهای محیطی
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| متغیر | پیش‌فرض | توضیح |
+| --- | --- | --- |
+| `BACKEND_API_URL` | `http://localhost:8000/api` | آدرس پایهٔ API لاراول. دامنهٔ آن به‌صورت خودکار به `images.remotePatterns` برای `/uploads/**` اضافه می‌شود. |
+| `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` | نشانی عمومی سایت برای canonical، Open Graph، `sitemap.xml`، `robots.txt` و JSON-LD. |
+| `NEXT_PUBLIC_ADMIN_LOGIN_URL` | `http://localhost:8000/admin/login` | نشانی صفحهٔ ورود مدیر پنل؛ با پنج کلیک پیاپی (حداکثر با فاصلهٔ ۳ ثانیه) روی لوگوی سایت باز می‌شود. |
 
-## Learn More
+## دستورها
 
-To learn more about Next.js, take a look at the following resources:
+| دستور | کار |
+| --- | --- |
+| `npm run dev` | اجرای سرور توسعه |
+| `npm run build` | بیلد تولیدی |
+| `npm run start` | اجرای بیلد تولیدی (پیش‌فرض پورت ۳۰۰۰) |
+| `npm run lint` | بررسی ESLint |
+| `npx tsc --noEmit` | بررسی نوع‌ها |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## صفحه‌ها
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| مسیر | توضیح |
+| --- | --- |
+| `/` | صفحهٔ نخست: هیرو با تصویر ساحلی، معرفی، اتاق‌ها، امکانات، مقصدها، روایت‌های نمونه |
+| `/rooms` | فهرست سه گونه اتاق با نرخ شبانه |
+| `/rooms/[slug]` | جزئیات اتاق: گالری، امکانات، مشخصات و کارت رزرو |
+| `/facilities` | امکانات دسته‌بندی‌شده (آسایش، رستوران و صبحانه، تجربه و تور) و مقصدهای اطراف |
+| `/gallery` | گالری با فیلتر دسته و لایت‌باکس (کیبورد، Escape، ورق‌زدن، قفل اسکرول) |
+| `/about` | داستان هتل، قاب‌های منطقه، اصول میزبانی و شفافیت نمایشی |
+| `/contact` | فرم درخواست رزرو + اطلاعات تماس + نقشهٔ شماتیک |
+| `/credits` | اعتبار، عکاسان و مجوز تصاویر |
+| `not-found` | صفحهٔ ۴۰۴ فارسی |
+| `/api/booking` | مسیر داخلی POST برای اعتبارسنجی دوباره و ارسال درخواست به لاراول |
+| `/sitemap.xml`، `/robots.txt` | خروجی‌های SEO |
 
-## Deploy on Vercel
+## معماری داده
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `src/lib/api.ts`: توابع `getSiteSettings`، `getRooms`، `getRoom`، `getFacilities`، `getDestinations`، `getTestimonials` و `getGallery` با `"use cache"` و برچسب‌های `cacheTag`/`cacheLife("minutes")`. خروجی هر کدام حداکثر حدود یک دقیقه کش می‌شود؛ بنابراین تغییرات پنل مدیریت تقریباً بلافاصله در سایت دیده می‌شوند.
+- در صورت خطا یا خاموش‌بودن بک‌اند (مهلت ۱۸۰۰ میلی‌ثانیه)، دادهٔ جایگزین از `src/data/content.json` برگردانده می‌شود.
+- `src/data/content.json` نسخهٔ جایگزین و قابل‌ویرایش محتوای سایت است؛ نسخهٔ اصلی دادهٔ اولیه در `hotel-demo/database/seeders/data/hotel-content.json` قرار دارد.
+- `next.config.ts` شامل `cacheComponents`، `partialPrefetching`، فرمت WebP برای تصاویر و مجازبودن دامنهٔ بک‌اند برای `/uploads/**` است.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## فرم رزرو
+
+- اعتبارسنجی مشترک کلاینت و سرور در `src/lib/booking.ts`: نام، موبایل ایرانی، تاریخ‌های ورود/خروج (نه در گذشته، خروج بعد از ورود)، تعداد مهمان و سقف ظرفیت اتاق، یادداشت.
+- مسیر `src/app/api/booking/route.ts` ورودی را دوباره اعتبارسنجی می‌کند، فهرست اتاق‌ها را از بک‌اند می‌گیرد و درخواست را به `POST {BACKEND_API_URL}/bookings` می‌فرستد.
+- پاسخ موفق (۲۰۱) شامل کد پیگیری است؛ فرم پیام «رزرو قطعی نیست» را نشان می‌دهد و پیام واتساپ آماده می‌کند. در خطا، پیام فارسی و امکان تماس مستقیم/واتساپ نمایش داده می‌شود.
+- درخواست‌ها در پنل مدیریت لاراول (بخش «درخواست‌های رزرو») ثبت و قابل پیگیری‌اند. پرداخت آنلاین وجود ندارد.
+
+## تصاویر
+
+- تصاویر محلی در `public/images/{hero,about,destinations,rooms,gallery}` (۳۴ تصویر، WebP در زمان سرو با `next/image`).
+- اعتبارنامه‌ها در `src/data/image-credits.json` و صفحهٔ `/credits`.
+- تصاویر آپلودشده از پنل مدیریت در `{BACKEND_API_URL}/uploads/...` سرو می‌شوند و باید دامنهٔ بک‌اند با `BACKEND_API_URL` هم‌خوان باشد.
+
+## استقرار روی Vercel
+
+1. ابتدا بک‌اند لاراول را روی یک میزبان با PHP 8.3+ و دامنهٔ HTTPS (مثلاً یک VPS یا هاست اشتراکی) مستقر کنید و مطمئن شوید `https://api.example.com/api/site` پاسخ می‌دهد.
+2. در Vercel پروژهٔ جدیدی از همین مخزن بسازید و **Root Directory** را `hotel-frontend` بگذارید (فریم‌ورک Next.js خودکار تشخیص داده می‌شود).
+3. متغیرهای محیطی را برای هر دو محیط Build و Runtime تنظیم کنید:
+   - `BACKEND_API_URL=https://api.example.com/api`
+   - `NEXT_PUBLIC_SITE_URL=https://www.example.com`
+   - `NEXT_PUBLIC_ADMIN_LOGIN_URL=https://api.example.com/admin/login`
+4. Deploy کنید. پس از تغییر متغیرها یک بار Redeploy لازم است.
+5. بک‌اند باید برای Vercel قابل دسترس باشد (نه `localhost`)؛ در غیر این صورت سایت با دادهٔ جایگزین محلی کار می‌کند و ثبت فرم رزرو با پیام خطای واتساپ/تلفن همراه می‌شود.
+
+## تغییر برای یک هتل واقعی
+
+- متن‌ها، نرخ‌ها، امکانات و اتاق‌ها را می‌توانید از پنل مدیریت لاراول ویرایش کنید. برای تغییرات ساختاری، فایل‌های `src/data/content.json`، `src/components/home/*`، `src/app/*` و `src/lib/*` را ببینید.
+- اطلاعات تماس واقعی را در تنظیمات پنل مدیریت وارد کنید؛ `site.phone`، `site.phoneHref`، `site.whatsapp` و `site.email` به‌صورت خودکار در همهٔ صفحه‌ها استفاده می‌شوند.
+- تصاویر واقعی ملک را جایگزین کنید و `src/data/image-credits.json` و صفحهٔ `/credits` را متناسب با آن‌ها به‌روز کنید.
+- پیام «نمونه دمو»ها را پس از واقعی‌شدن محتوا حذف کنید (`demoBadgeText` در `src/data/content.json`، `demoNotice` در فوتر، جعبه‌های شفافیت در `/about` و `/facilities` و بخش روایت‌های نمونه).
+- برای اتصال به سامانهٔ PMS یا پرداخت آنلاین، `src/app/api/booking/route.ts` و کنترلر رزرو لاراول نقطهٔ شروع هستند.
